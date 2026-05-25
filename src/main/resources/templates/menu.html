@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>メニュー画面</title>
+	<link rel="stylesheet" href="/style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+	<h1>社員情報管理システム</h1>
+	<table>
+		<tr>
+			<th>メニュー</th>
+		</tr>
+		<tr>
+			<td>
+				<a th:href="@{/view}">社員一覧画面</a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a th:href="@{/input}">社員登録画面</a>
+			</td>
+		</tr>
+	</table>
+</body>
+
+</html>

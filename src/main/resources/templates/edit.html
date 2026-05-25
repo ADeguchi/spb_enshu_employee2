@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>社員変更画面</title>
+	<link rel="stylesheet" href="/style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+	<h1>社員変更画面</h1>
+
+	<form action="#" method="get" th:action="@{/edit/__${employee.employeeId}__/exe}">
+
+		社員ID：
+		<span name="employeeId" th:text="${employee.employeeId}"></span>
+		<br>
+
+		社員名：
+		<input type="text" name="employeeName" th:value="${employee.employeeName}" required>
+		<br>
+
+		部署名：
+		<select th:field="${employee.departmentId}">
+			<option value="1">営業部</option>
+			<option value="2">開発部</option>
+			<option value="3">人事部</option>
+			<option value="4">総務部</option>
+		</select>
+		<br>
+
+		メールアドレス：
+		<input type="text" name="mailAddress" th:value="${employee.mailAddress}" required>
+		<br><br>
+
+		<input type="submit" value="変更">
+
+	</form>
+
+	<br>
+
+	<a th:href="@{/menu}">メニューへ戻る</a>
+
+</body>
+
+</html>

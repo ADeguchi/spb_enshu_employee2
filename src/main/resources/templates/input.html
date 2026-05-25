@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>社員登録画面</title>
+	<link rel="stylesheet" href="/style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+	<h1>社員登録画面</h1>
+
+	<form action="#" method="get" th:action="@{/complete}" th:object="${employeeEntity}">
+
+		社員名：
+		<input type="text" name="employeeName" required>
+		<span class="error" th:if="${#fields.hasErrors('employeeName')}" th:errors="*{employeeName}"></span>
+		<br>
+
+		部署名：
+		<select th:field="*{departmentId}">
+			<option value="1">営業部</option>
+			<option value="2">開発部</option>
+			<option value="3">人事部</option>
+			<option value="4">総務部</option>
+		</select>
+		<br>
+
+		メールアドレス：
+		<input type="text" name="mailAddress" required>
+		<span class="error" th:if="${#fields.hasErrors('mailAddress')}" th:errors="*{mailAddress}"></span>
+		<br><br>
+
+		<input type="submit" value="登録">
+
+	</form>
+
+	<br>
+
+	<a th:href="@{/menu}">メニューへ戻る</a>
+
+</body>
+
+</html>
